@@ -1,0 +1,1364 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MAANG Interview Prep: Top 151 LeetCode Patterns</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 15mm;
+            @bottom-right {
+                content: counter(page) " of " counter(pages);
+                font-family: 'Segoe UI', sans-serif;
+                font-size: 9pt;
+                color: #666;
+            }
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #0064f1;
+            background-color: #ffffff;
+            line-height: 1.4;
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #2563eb;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24pt;
+            color: #111827;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 11pt;
+            color: #4b5563;
+        }
+        .category {
+            margin-bottom: 25px;
+            page-break-inside: auto;
+        }
+        .category h2 {
+            font-size: 14pt;
+            color: #1e3a8a;
+            margin: 0 0 10px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #e5e7eb;
+            page-break-after: avoid;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10pt;
+            table-layout: fixed;
+        }
+        th, td {
+            border: 1px solid #d1d5db;
+            padding: 8px 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+            color: #374151;
+        }
+        tr {
+            page-break-inside: avoid;
+        }
+        tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        .col-check { width: 5%; text-align: center; }
+        .col-prob { width: 45%; }
+        .col-diff { width: 15%; font-weight: 600; text-align: center;}
+        .col-tags { width: 35%; color: #4b5563; font-size: 9pt; }
+        
+        .checkbox {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid #9ca3af;
+            border-radius: 2px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .Easy { color: #16a34a; }
+        .Medium { color: #d97706; }
+        .Hard { color: #dc2626; }
+        
+        /* Utility */
+        .footer-note {
+            text-align: center;
+            font-size: 9pt;
+            color: #9ca3af;
+            margin-top: 30px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 10px;
+        }
+        .checkbox {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid #9ca3af;
+            border-radius: 2px;
+            display: inline-block;
+            vertical-align: middle;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease-in-out;
+        }
+        
+        /* New CSS for the checked state */
+        .checkbox.checked {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+        
+        .checkbox.checked::after {
+            content: '';
+            position: absolute;
+            left: 3.5px;
+            top: 1px;
+            width: 3px;
+            height: 7px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>MAANG FAANG Interview Prep: Top 151 LeetCode Patterns</h1>
+        <p>Curated list of the highest-frequency algorithmic problems to master core data structures and patterns.</p>
+    </div>
+
+    <div class="category">
+        <h2>Arrays & Hashing (10)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/contains-duplicate/" target="_blank">Contains Duplicate</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Apple, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/valid-anagram/" target="_blank">Valid Anagram</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Google, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/two-sum/" target="_blank">Two Sum</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/group-anagrams/" target="_blank">Group Anagrams</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/top-k-frequent-elements/" target="_blank">Top K Frequent Elements</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/product-of-array-except-self/" target="_blank">Product of Array Except Self</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Apple</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/valid-sudoku/" target="_blank">Valid Sudoku</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/encode-and-decode-strings/" target="_blank">Encode and Decode Strings</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Google, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank">Longest Consecutive Sequence</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Google, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/majority-element/" target="_blank">Majority Element</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Two Pointers (5)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/valid-palindrome/" target="_blank">Valid Palindrome</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Meta, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" target="_blank">Two Sum II</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/3sum/" target="_blank">3Sum</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Meta, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/container-with-most-water/" target="_blank">Container With Most Water</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/trapping-rain-water/" target="_blank">Trapping Rain Water</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Sliding Window (6)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" target="_blank">Best Time to Buy and Sell Stock</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank">Longest Substring Without Repeating Characters</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/longest-repeating-character-replacement/" target="_blank">Longest Repeating Character Replacement</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Google, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/permutation-in-string/" target="_blank">Permutation in String</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Microsoft, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/minimum-window-substring/" target="_blank">Minimum Window Substring</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Meta, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/sliding-window-maximum/" target="_blank">Sliding Window Maximum</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Google, Amazon</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Stack (7)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank">Valid Parentheses</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/min-stack/" target="_blank">Min Stack</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/evaluate-reverse-polish-notation/" target="_blank">Evaluate Reverse Polish Notation</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/generate-parentheses/" target="_blank">Generate Parentheses</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/daily-temperatures/" target="_blank">Daily Temperatures</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/car-fleet/" target="_blank">Car Fleet</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Google, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/largest-rectangle-in-histogram/" target="_blank">Largest Rectangle in Histogram</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Binary Search (7)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/binary-search/" target="_blank">Binary Search</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Apple, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/search-a-2d-matrix/" target="_blank">Search a 2D Matrix</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/koko-eating-bananas/" target="_blank">Koko Eating Bananas</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Google, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/" target="_blank">Find Minimum in Rotated Sorted Array</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" target="_blank">Search in Rotated Sorted Array</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/time-based-key-value-store/" target="_blank">Time Based Key-Value Store</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Google, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/median-of-two-sorted-arrays/" target="_blank">Median of Two Sorted Arrays</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Linked List (11)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/reverse-linked-list/" target="_blank">Reverse Linked List</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/merge-two-sorted-lists/" target="_blank">Merge Two Sorted Lists</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/reorder-list/" target="_blank">Reorder List</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" target="_blank">Remove Nth Node From End of List</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/copy-list-with-random-pointer/" target="_blank">Copy List with Random Pointer</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/add-two-numbers/" target="_blank">Add Two Numbers</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/linked-list-cycle/" target="_blank">Linked List Cycle</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Apple</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/find-the-duplicate-number/" target="_blank">Find the Duplicate Number</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/lru-cache/" target="_blank">LRU Cache</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank">Merge k Sorted Lists</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/reverse-nodes-in-k-group/" target="_blank">Reverse Nodes in k-Group</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Trees (15)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/invert-binary-tree/" target="_blank">Invert Binary Tree</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Google, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank">Maximum Depth of Binary Tree</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank">Diameter of Binary Tree</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/balanced-binary-tree/" target="_blank">Balanced Binary Tree</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/same-tree/" target="_blank">Same Tree</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/subtree-of-another-tree/" target="_blank">Subtree of Another Tree</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/" target="_blank">Lowest Common Ancestor of a BST</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank">Binary Tree Level Order Traversal</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/binary-tree-right-side-view/" target="_blank">Binary Tree Right Side View</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/count-good-nodes-in-binary-tree/" target="_blank">Count Good Nodes in Binary Tree</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Microsoft, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank">Validate Binary Search Tree</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank">Kth Smallest Element in a BST</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/" target="_blank">Construct Binary Tree from Preorder and Inorder Traversal</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/" target="_blank">Binary Tree Maximum Path Sum</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/" target="_blank">Serialize and Deserialize Binary Tree</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Tries (3)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/implement-trie-prefix-tree/" target="_blank">Implement Trie (Prefix Tree)</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/design-add-and-search-words-data-structure/" target="_blank">Design Add and Search Words Data Structure</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/word-search-ii/" target="_blank">Word Search II</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Heap / Priority Queue (7)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/kth-largest-element-in-a-stream/" target="_blank">Kth Largest Element in a Stream</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/last-stone-weight/" target="_blank">Last Stone Weight</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/k-closest-points-to-origin/" target="_blank">K Closest Points to Origin</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank">Kth Largest Element in an Array</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/task-scheduler/" target="_blank">Task Scheduler</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/design-twitter/" target="_blank">Design Twitter</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/find-median-from-data-stream/" target="_blank">Find Median from Data Stream</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Backtracking (9)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/subsets/" target="_blank">Subsets</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/combination-sum/" target="_blank">Combination Sum</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/permutations/" target="_blank">Permutations</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/subsets-ii/" target="_blank">Subsets II</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/combination-sum-ii/" target="_blank">Combination Sum II</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/word-search/" target="_blank">Word Search</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/palindrome-partitioning/" target="_blank">Palindrome Partitioning</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/letter-combinations-of-a-phone-number/" target="_blank">Letter Combinations of a Phone Number</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/n-queens/" target="_blank">N-Queens</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Graphs (13)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/number-of-islands/" target="_blank">Number of Islands</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/max-area-of-island/" target="_blank">Max Area of Island</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/clone-graph/" target="_blank">Clone Graph</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/walls-and-gates/" target="_blank">Walls and Gates</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/rotting-oranges/" target="_blank">Rotting Oranges</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/pacific-atlantic-water-flow/" target="_blank">Pacific Atlantic Water Flow</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/surrounded-regions/" target="_blank">Surrounded Regions</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/course-schedule/" target="_blank">Course Schedule</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/course-schedule-ii/" target="_blank">Course Schedule II</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/graph-valid-tree/" target="_blank">Graph Valid Tree</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/" target="_blank">Number of Connected Components in an Undirected Graph</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/redundant-connection/" target="_blank">Redundant Connection</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/word-ladder/" target="_blank">Word Ladder</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Advanced Graphs (6)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/reconstruct-itinerary/" target="_blank">Reconstruct Itinerary</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/min-cost-to-connect-all-points/" target="_blank">Min Cost to Connect All Points</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/network-delay-time/" target="_blank">Network Delay Time</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/swim-in-rising-water/" target="_blank">Swim in Rising Water</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/alien-dictionary/" target="_blank">Alien Dictionary</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Meta, Amazon</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/" target="_blank">Cheapest Flights Within K Stops</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>1-D DP (12)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/climbing-stairs/" target="_blank">Climbing Stairs</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/min-cost-climbing-stairs/" target="_blank">Min Cost Climbing Stairs</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/house-robber/" target="_blank">House Robber</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/house-robber-ii/" target="_blank">House Robber II</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/longest-palindromic-substring/" target="_blank">Longest Palindromic Substring</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/palindromic-substrings/" target="_blank">Palindromic Substrings</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/decode-ways/" target="_blank">Decode Ways</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/coin-change/" target="_blank">Coin Change</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/maximum-product-subarray/" target="_blank">Maximum Product Subarray</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/word-break/" target="_blank">Word Break</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/longest-increasing-subsequence/" target="_blank">Longest Increasing Subsequence</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/partition-equal-subset-sum/" target="_blank">Partition Equal Subset Sum</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>2-D DP (11)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/unique-paths/" target="_blank">Unique Paths</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/longest-common-subsequence/" target="_blank">Longest Common Subsequence</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/" target="_blank">Best Time to Buy and Sell Stock with Cooldown</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/coin-change-ii/" target="_blank">Coin Change II</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/target-sum/" target="_blank">Target Sum</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/interleaving-string/" target="_blank">Interleaving String</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Apple</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" target="_blank">Longest Increasing Path in a Matrix</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/distinct-subsequences/" target="_blank">Distinct Subsequences</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/edit-distance/" target="_blank">Edit Distance</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/burst-balloons/" target="_blank">Burst Balloons</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/regular-expression-matching/" target="_blank">Regular Expression Matching</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Greedy (8)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/maximum-subarray/" target="_blank">Maximum Subarray</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Apple</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/jump-game/" target="_blank">Jump Game</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/jump-game-ii/" target="_blank">Jump Game II</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/gas-station/" target="_blank">Gas Station</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/hand-of-straights/" target="_blank">Hand of Straights</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/merge-triplets-to-form-target-triplet/" target="_blank">Merge Triplets to Form Target Triplet</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/partition-labels/" target="_blank">Partition Labels</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/valid-parenthesis-string/" target="_blank">Valid Parenthesis String</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Intervals (6)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/insert-interval/" target="_blank">Insert Interval</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/merge-intervals/" target="_blank">Merge Intervals</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/non-overlapping-intervals/" target="_blank">Non-overlapping Intervals</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/meeting-rooms/" target="_blank">Meeting Rooms</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/meeting-rooms-ii/" target="_blank">Meeting Rooms II</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/minimum-interval-to-include-each-query/" target="_blank">Minimum Interval to Include Each Query</a></td>
+                    <td class="col-diff Hard">Hard</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Math & Geometry (9)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/rotate-image/" target="_blank">Rotate Image</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/spiral-matrix/" target="_blank">Spiral Matrix</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/set-matrix-zeroes/" target="_blank">Set Matrix Zeroes</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Microsoft</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/happy-number/" target="_blank">Happy Number</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/plus-one/" target="_blank">Plus One</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/powx-n/" target="_blank">Pow(x, n)</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/multiply-strings/" target="_blank">Multiply Strings</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/detect-squares/" target="_blank">Detect Squares</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/roman-to-integer/" target="_blank">Roman to Integer</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="category">
+        <h2>Bit Manipulation (7)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">✓</th>
+                    <th class="col-prob">Problem</th>
+                    <th class="col-diff">Difficulty</th>
+                    <th class="col-tags">Top Companies</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/single-number/" target="_blank">Single Number</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/number-of-1-bits/" target="_blank">Number of 1 Bits</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Apple</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/counting-bits/" target="_blank">Counting Bits</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Google</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/reverse-bits/" target="_blank">Reverse Bits</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Apple</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/missing-number/" target="_blank">Missing Number</a></td>
+                    <td class="col-diff Easy">Easy</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/sum-of-two-integers/" target="_blank">Sum of Two Integers</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Meta</td>
+                </tr>
+                <tr>
+                    <td class="col-check"><div class="checkbox"></div></td>
+                    <td class="col-prob"><a href="https://leetcode.com/problems/reverse-integer/" target="_blank">Reverse Integer</a></td>
+                    <td class="col-diff Medium">Medium</td>
+                    <td class="col-tags">Amazon, Apple</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="footer-note">
+        Consistent practice and deep understanding of patterns > memorization. Good luck!
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Grab all the rows in the tables
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const checkbox = row.querySelector('.checkbox');
+                // We use the unique LeetCode URL as the key for localStorage
+                const problemLink = row.querySelector('.col-prob a').href;
+                
+                // 1. On Page Load: Check if the user previously completed this
+                if (localStorage.getItem(problemLink) === 'completed') {
+                    checkbox.classList.add('checked');
+                }
+                
+                // 2. On Click: Toggle the checkmark and save to localStorage
+                checkbox.addEventListener('click', () => {
+                    checkbox.classList.toggle('checked');
+                    
+                    if (checkbox.classList.contains('checked')) {
+                        localStorage.setItem(problemLink, 'completed');
+                    } else {
+                        // Remove it if they uncheck it
+                        localStorage.removeItem(problemLink);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
